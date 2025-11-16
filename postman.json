@@ -1,0 +1,466 @@
+{
+  "info": {
+    "_postman_id": "whatsapp-service-api",
+    "name": "WhatsApp Service API",
+    "description": "Secure WhatsApp Notification Service - Complete API Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "🔐 Authentication Setup",
+      "item": [
+        {
+          "name": "Health Check (No Auth)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": ["{{base_url}}"],
+              "path": ["health"]
+            },
+            "description": "Test connection ke server (tidak perlu API key)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "📊 Status & Connection",
+      "item": [
+        {
+          "name": "Check WhatsApp Status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/status",
+              "host": ["{{base_url}}"],
+              "path": ["status"]
+            },
+            "description": "Cek status koneksi WhatsApp"
+          },
+          "response": [
+            {
+              "name": "Connected",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-API-Key",
+                    "value": "{{api_key}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/status",
+                  "host": ["{{base_url}}"],
+                  "path": ["status"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"connected\": true,\n  \"user\": {\n    \"name\": \"Your Name\",\n    \"jid\": \"62xxxxx@s.whatsapp.net\"\n  },\n  \"requestId\": \"abc123\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "🔐 QR Code Management",
+      "item": [
+        {
+          "name": "Get QR Code (JSON)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/qr",
+              "host": ["{{base_url}}"],
+              "path": ["qr"]
+            },
+            "description": "Ambil QR code dalam format JSON"
+          },
+          "response": []
+        },
+        {
+          "name": "View QR Code (HTML)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/qr.html",
+              "host": ["{{base_url}}"],
+              "path": ["qr.html"]
+            },
+            "description": "Buka QR code di browser (HTML interface)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "💬 Send Messages",
+      "item": [
+        {
+          "name": "Send Text Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"+6285349734475\",\n  \"message\": \"Assalamu'alaikum, ini adalah test message dari WhatsApp Service\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/send-message",
+              "host": ["{{base_url}}"],
+              "path": ["send-message"]
+            },
+            "description": "Kirim pesan text ke WhatsApp"
+          },
+          "response": []
+        },
+        {
+          "name": "Send Message (Indonesian Template)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"+6285349734475\",\n  \"message\": \"Assalamu'alaikum Warahmatullahi Wabarakatuh.\\n\\nYth. Ayah/Bunda,\\n\\nTagihan SPP bulan Januari sebesar Rp 500.000 sudah tersedia.\\n\\nSilakan lakukan pembayaran melalui website sekolah atau hubungi pihak sekolah untuk informasi lebih lanjut.\\n\\nTerima kasih atas perhatian dan kerjasamanya.\\n\\nWassalamu'alaikum Warahmatullahi Wabarakatuh.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/send-message",
+              "host": ["{{base_url}}"],
+              "path": ["send-message"]
+            },
+            "description": "Contoh pengiriman pesan template untuk notifikasi pembayaran"
+          },
+          "response": []
+        },
+        {
+          "name": "Send Message with Variable",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"{{phone_number}}\",\n  \"message\": \"Halo {{student_name}}, tagihan {{category}} sebesar Rp {{amount}} sudah jatuh tempo. Silakan segera lakukan pembayaran.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/send-message",
+              "host": ["{{base_url}}"],
+              "path": ["send-message"]
+            },
+            "description": "Send message dengan variable dari environment"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "🖼️ Send Images",
+      "item": [
+        {
+          "name": "Send Image with Caption",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"+6285349734475\",\n  \"message\": \"📌 Silakan pindai QR Code berikut untuk melakukan pembayaran\",\n  \"imageUrl\": \"https://example.com/qr-code.png\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/send-image",
+              "host": ["{{base_url}}"],
+              "path": ["send-image"]
+            },
+            "description": "Kirim gambar/QR code ke WhatsApp dengan caption"
+          },
+          "response": []
+        },
+        {
+          "name": "Send QR Code Payment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"+6285349734475\",\n  \"message\": \"Assalamu'alaikum Warahmatullahi Wabarakatuh.\\n\\nTagihan SPP Januari sebesar Rp 500.000\\n\\n📌 Silakan pindai QR Code untuk pembayaran\\n\\nTerima kasih\",\n  \"imageUrl\": \"https://your-domain.com/storage/img/waqr/spp/qr-code-siswa-spp-januari-nama-siswa.png\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/send-image",
+              "host": ["{{base_url}}"],
+              "path": ["send-image"]
+            },
+            "description": "Contoh praktis: Kirim notifikasi pembayaran dengan QR code"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "⚠️ Error Scenarios",
+      "item": [
+        {
+          "name": "Missing API Key (Should Fail)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"+6285349734475\",\n  \"message\": \"Test\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/send-message",
+              "host": ["{{base_url}}"],
+              "path": ["send-message"]
+            },
+            "description": "Test: Harus gagal dengan 401 Unauthorized"
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid API Key (Should Fail)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "invalid_key_123",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"+6285349734475\",\n  \"message\": \"Test\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/send-message",
+              "host": ["{{base_url}}"],
+              "path": ["send-message"]
+            },
+            "description": "Test: Harus gagal dengan 403 Forbidden"
+          },
+          "response": []
+        },
+        {
+          "name": "Missing Phone Number (Should Fail)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Test message\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/send-message",
+              "host": ["{{base_url}}"],
+              "path": ["send-message"]
+            },
+            "description": "Test: Harus gagal dengan 400 Bad Request"
+          },
+          "response": []
+        },
+        {
+          "name": "WhatsApp Not Connected (Should Fail)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"+6285349734475\",\n  \"message\": \"Test\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/send-message",
+              "host": ["{{base_url}}"],
+              "path": ["send-message"]
+            },
+            "description": "Test: Jika WhatsApp belum terkoneksi, harus gagal dengan 503"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "🧪 Batch Testing",
+      "item": [
+        {
+          "name": "Send to Multiple Numbers",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"+6285349734475\",\n  \"message\": \"Nomor 1 - Test message\"\n}\n\n---\n\n{\n  \"phone\": \"+6285349734476\",\n  \"message\": \"Nomor 2 - Test message\"\n}\n\n---\n\n{\n  \"phone\": \"+6285349734477\",\n  \"message\": \"Nomor 3 - Test message\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/send-message",
+              "host": ["{{base_url}}"],
+              "path": ["send-message"]
+            },
+            "description": "Send multiple messages (gunakan Run Collection feature di Postman)"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "api_key",
+      "value": "your_api_key_here",
+      "type": "string"
+    },
+    {
+      "key": "phone_number",
+      "value": "+6285349734475",
+      "type": "string"
+    },
+    {
+      "key": "student_name",
+      "value": "Ahmad Pratama",
+      "type": "string"
+    },
+    {
+      "key": "category",
+      "value": "SPP Januari",
+      "type": "string"
+    },
+    {
+      "key": "amount",
+      "value": "500.000",
+      "type": "string"
+    }
+  ]
+}
